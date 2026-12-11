@@ -83,6 +83,10 @@
   .proj.noimg .media::after{content:attr(data-label);position:absolute;left:28px;bottom:22px;font-family:Archivo;font-size:clamp(34px,6vw,80px);letter-spacing:-.03em;color:rgba(255,255,255,.14)}
   .p-full{grid-column:span 12}
   .p-full .media{aspect-ratio:21/9}
+  .p-half6{grid-column:span 6}
+  .p-half6 .media{aspect-ratio:16/9}
+  .p-vert{grid-column:span 3}
+  .p-vert .media{aspect-ratio:9/16}
   .proj .play{position:absolute;inset:0;display:grid;place-items:center}
   .proj .play i{width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,.12);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.35);display:grid;place-items:center;transition:.3s}
   .proj:hover .play i{background:#fff;transform:scale(1.08)}
@@ -158,7 +162,10 @@
   @media (max-width:900px){
     .navlinks{display:none}
     .work{grid-template-columns:1fr}
-    .p-wide,.p-tall,.p-half,.p-full,.row2{grid-column:auto}
+    .p-wide,.p-tall,.p-half,.p-full,.row2,.p-half6{grid-column:auto}
+    #filmmaking .work{grid-template-columns:1fr 1fr}
+    #filmmaking .p-full,#filmmaking .p-half6{grid-column:1 / -1}
+    #filmmaking .p-vert{grid-column:auto!important}
     .p-full .media{aspect-ratio:16/9}
     .p-tall{grid-row:auto}
     .p-tall .media{aspect-ratio:9/16;max-height:80vh}
@@ -196,7 +203,8 @@
   <div class="wrap">
     <a href="#" class="brand"><img class="avatar" src="profile.jpg" alt="Lucas" width="52" height="52">Lucas</a>
     <div class="navlinks">
-      <a href="#projets">Projets</a>
+      <a href="#projets">Montage</a>
+      <a href="#filmmaking">Filmmaking</a>
       <a href="#services">Services</a>
       <a href="#process">Process</a>
       <a href="#faq">FAQ</a>
@@ -209,7 +217,7 @@
   <div class="wrap">
     <span class="pill rv"><span class="dot"></span>Disponible pour de nouveaux projets</span>
     <h1 class="rv">Montage VSL &amp; vidéos <em>qui convertissent</em></h1>
-    <p class="rv">Monteur vidéo freelance : je transforme vos scripts en VSL et en contenus courts rythmés, clairs et pensés pour retenir l'attention jusqu'au call-to-action.</p>
+    <p class="rv">Monteur vidéo et filmmaker freelance : je transforme vos scripts en VSL et en contenus courts rythmés, clairs et pensés pour retenir l'attention jusqu'au call-to-action.</p>
     <div class="ctas rv">
       <a href="#projets" class="btn btn-light">Voir les projets ↓</a>
       <a href="#contact" class="btn btn-ghost">Me contacter</a>
@@ -217,8 +225,8 @@
   </div>
   <div class="marquee">
     <div class="track">
-      <span>Video Sales Letters</span><span>Motion Design</span><span>Shorts &amp; Reels</span><span>Sous-titres dynamiques</span><span>Sound Design</span><span>Étalonnage</span>
-      <span>Video Sales Letters</span><span>Motion Design</span><span>Shorts &amp; Reels</span><span>Sous-titres dynamiques</span><span>Sound Design</span><span>Étalonnage</span>
+      <span>Video Sales Letters</span><span>Filmmaking</span><span>Motion Design</span><span>Shorts &amp; Reels</span><span>Sous-titres dynamiques</span><span>Sound Design</span><span>Étalonnage</span>
+      <span>Video Sales Letters</span><span>Filmmaking</span><span>Motion Design</span><span>Shorts &amp; Reels</span><span>Sous-titres dynamiques</span><span>Sound Design</span><span>Étalonnage</span>
     </div>
   </div>
 </header>
@@ -226,7 +234,7 @@
 <section id="projets">
   <div class="wrap">
     <div class="sec-head rv">
-      <div><div class="eyebrow">Portfolio</div><h2>Projets récents</h2></div>
+      <div><div class="eyebrow">Portfolio</div><h2>Montage vidéo</h2></div>
       <p>Une sélection de VSL et de contenus verticaux. Cliquez sur un projet pour le regarder.</p>
     </div>
 
@@ -273,6 +281,50 @@
       <div class="stat"><b>1080p</b><span>Export HD, 16:9 &amp; 9:16</span></div>
       <div class="stat"><b>48h</b><span>Premier rendu</span></div>
       <div class="stat"><b>100%</b><span>Sur mesure</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="filmmaking">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><div class="eyebrow">Portfolio</div><h2>Filmmaking</h2></div>
+      <p>Tournage, réalisation et montage : clips, voyage, mariage et contenus de marque. Cliquez sur un projet pour le regarder.</p>
+    </div>
+
+    <div class="work">
+      <article class="proj p-full rv" data-yt="LAm_H2YTj_0">
+        <div class="media"><img src="https://i.ytimg.com/vi/LAm_H2YTj_0/maxresdefault.jpg" alt="Lenny x Owen" loading="lazy">
+          <span class="tag">Clip · 16:9</span>
+          <div class="play"><i><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></i></div></div>
+        <div class="info"><h3>Lenny x Owen</h3><span>Clip musical</span></div>
+      </article>
+
+      <article class="proj p-half6 rv" data-yt="Ns2_8q6dr9E">
+        <div class="media"><img src="https://i.ytimg.com/vi/Ns2_8q6dr9E/maxresdefault.jpg" alt="Maroc" loading="lazy">
+          <span class="tag">Film · 16:9</span>
+          <div class="play"><i><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></i></div></div>
+        <div class="info"><h3>Maroc</h3><span>Voyage</span></div>
+      </article>
+      <article class="proj p-half6 rv" data-yt="WSXdRDVAaUI">
+        <div class="media"><img src="https://i.ytimg.com/vi/WSXdRDVAaUI/maxresdefault.jpg" alt="Wedding" loading="lazy">
+          <span class="tag">Reel · 16:9</span>
+          <div class="play"><i><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></i></div></div>
+        <div class="info"><h3>Wedding</h3><span>Mariage</span></div>
+      </article>
+
+      <article class="proj p-vert rv" data-yt="NggRxH3D8xM" data-vertical style="grid-column:4 / span 3">
+        <div class="media"><img src="https://i.ytimg.com/vi/NggRxH3D8xM/oar2.jpg" alt="Volvo EX30" loading="lazy">
+          <span class="tag">9:16</span>
+          <div class="play"><i><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></i></div></div>
+        <div class="info"><h3>Volvo EX30</h3><span>Automobile</span></div>
+      </article>
+      <article class="proj p-vert rv" data-yt="OlWYw_qCDyA" data-vertical>
+        <div class="media"><img src="https://i.ytimg.com/vi/OlWYw_qCDyA/oar2.jpg" alt="Benjamin" loading="lazy">
+          <span class="tag">9:16</span>
+          <div class="play"><i><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></i></div></div>
+        <div class="info"><h3>Benjamin</h3><span>Edit vertical</span></div>
+      </article>
     </div>
   </div>
 </section>
