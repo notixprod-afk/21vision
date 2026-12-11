@@ -298,16 +298,29 @@
     .hero-meta.bottom span:first-child{display:none}
   }
   @media (max-width:560px){
-    .hero{margin-top:-70px}
-    .hero-media video{object-position:70% center}
+    /* Téléphone : la vidéo horizontale passe en bandeau 4:3 en haut pour garder les deux silhouettes */
+    .hero{margin-top:-70px;min-height:0;padding-top:70px;justify-content:flex-start}
+    .hero-media{position:relative;inset:auto;aspect-ratio:4/3;z-index:0}
+    .hero-media video{object-position:38% center}
+    .hero-media::after{background:linear-gradient(180deg,rgba(8,7,26,.5) 0%,rgba(8,7,26,0) 30%,rgba(8,7,26,0) 60%,var(--bg) 100%)}
+    .hero h1{margin-top:18px}
     .hero-meta{padding:0 16px}
-    .hero-meta.top{top:92px}
-    .hero-meta.bottom{bottom:28px;justify-content:flex-end}
-    .hero-inner{padding-bottom:96px}
+    .hero-meta.top{top:84px}
+    .hero-meta.bottom{display:none}
+    .hero-inner{padding-top:8px;padding-bottom:40px}
     .hero p{font-size:16px}
     .choose-wrap{margin-top:16px}
     .marquee{margin-top:60px}
   }
+  /* Boutons d'accueil Montage / Filmmaking */
+  .hero-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .hbtn{display:inline-flex;align-items:center;gap:12px;padding:15px 24px;border-radius:999px;font-size:15px;font-weight:500;color:var(--text);border:1px solid rgba(246,241,255,.28);background:rgba(16,14,38,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .3s,border-color .3s,color .3s,transform .3s}
+  .hbtn span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(246,241,255,.14);font-size:13px;transition:transform .3s}
+  .hbtn:hover{border-color:var(--dusk);transform:translateY(-2px)}
+  .hbtn:hover span{transform:translateY(2px)}
+  .hbtn.primary{background:linear-gradient(90deg,var(--dusk),var(--violet));border-color:transparent;color:#fff}
+  .hbtn.primary span{background:rgba(255,255,255,.22)}
+  @media (max-width:700px){.hero-btns{flex-direction:column}.hbtn{justify-content:space-between}}
 </style>
 </head>
 <body>
@@ -337,28 +350,15 @@
     <span class="pill"><span class="dot"></span>Disponible pour de nouveaux projets</span>
     <h1>Montage <span class="amp">&amp;</span><br><em>filmmaking</em></h1>
     <p>Monteur vidéo et filmmaker freelance. VSL, contenus courts, clips et films : des images pensées pour retenir l'attention.</p>
+    <div class="hero-btns" id="choisir">
+      <a class="hbtn primary" href="#projets">Montage vidéo <span>↓</span></a>
+      <a class="hbtn" href="#filmmaking">Filmmaking <span>↓</span></a>
+    </div>
   </div>
-  <div class="hero-meta bottom"><span>Filmé au Laos</span><a href="#choisir" class="scroll">Défiler <i></i></a></div>
+  <div class="hero-meta bottom"><span>Filmé au Laos</span><a href="#projets" class="scroll">Défiler <i></i></a></div>
 </header>
 
-<div class="wrap choose-wrap" id="choisir">
-    <div class="choose">
-      <a class="door" href="#projets">
-        <img src="https://i.ytimg.com/vi/HVE_wFlv62M/maxresdefault.jpg" alt="">
-        <div class="door-txt">
-          <div><span class="eyebrow">VSL · Shorts · Motion</span><h2>Montage vidéo</h2></div>
-          <span class="arrow">↓</span>
-        </div>
-      </a>
-      <a class="door" href="#filmmaking">
-        <img src="https://i.ytimg.com/vi/LAm_H2YTj_0/maxresdefault.jpg" alt="">
-        <div class="door-txt">
-          <div><span class="eyebrow">Clips · Voyage · Mariage</span><h2>Filmmaking</h2></div>
-          <span class="arrow">↓</span>
-        </div>
-      </a>
-    </div>
-</div>
+
   <div class="marquee">
     <div class="track">
       <span>Video Sales Letters</span><span>Filmmaking</span><span>Motion Design</span><span>Shorts &amp; Reels</span><span>Sous-titres dynamiques</span><span>Sound Design</span><span>Étalonnage</span>
@@ -403,18 +403,24 @@
         </article>
       </div>
 
-      <article class="proj p-full rv" data-yt="A7KRrlgJg6M">
+      <article class="proj p-half6 rv" data-yt="A7KRrlgJg6M">
         <div class="media" data-label="Poker"><img src="https://i.ytimg.com/vi/A7KRrlgJg6M/maxresdefault.jpg" alt="Poker — Gaby" loading="lazy">
           <span class="tag">YouTube · 16:9</span>
           <div class="play"><i><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></i></div></div>
         <div class="info"><h3>Poker — Gaby</h3><span>Vidéo YouTube</span></div>
+      </article>
+      <article class="proj p-half6 rv" data-yt="Sea1mespfu8">
+        <div class="media" data-label="Tibi Jones"><img src="https://i.ytimg.com/vi/Sea1mespfu8/maxresdefault.jpg" alt="Intro Tibi Jones" loading="lazy">
+          <span class="tag">Podcast · 16:9</span>
+          <div class="play"><i><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></i></div></div>
+        <div class="info"><h3>Tibi Jones</h3><span>Intro de podcast</span></div>
       </article>
     </div>
 
     <div class="stats rv">
       <div class="stat"><b>7+</b><span>VSL livrées</span></div>
       <div class="stat"><b>1080p</b><span>Export HD, 16:9 &amp; 9:16</span></div>
-      <div class="stat"><b>48h</b><span>Premier rendu</span></div>
+      <div class="stat"><b>2</b><span>Retours inclus</span></div>
       <div class="stat"><b>100%</b><span>Sur mesure</span></div>
     </div>
   </div>
@@ -499,7 +505,7 @@
     <div class="rv">
       <details open><summary>Quels types de vidéos montes-tu ?</summary><p>Principalement des VSL (video sales letters) et des contenus courts verticaux pour les réseaux, mais aussi des vidéos publicitaires et corporate.</p></details>
       <details><summary>Le motion design et les sous-titres sont inclus ?</summary><p>Oui : textes animés, sous-titres dynamiques et habillage graphique font partie du montage.</p></details>
-      <details><summary>Combien de temps prend un projet ?</summary><p>Comptez environ 48 h pour un premier rendu sur une VSL standard, selon la longueur et la complexité.</p></details>
+      <details><summary>Combien de temps prend un projet ?</summary><p>Ça dépend de la longueur et de la complexité du projet. On fixe ensemble un délai avant de commencer.</p></details>
       <details><summary>Combien de retours sont prévus ?</summary><p>2 retours sont inclus pour ajuster la vidéo jusqu'à ce qu'elle corresponde à ce que vous attendez.</p></details>
       <details><summary>Comment on démarre ?</summary><p>Envoyez-moi votre script ou votre idée, on fait un appel rapide et je vous propose un devis.</p></details>
     </div>
