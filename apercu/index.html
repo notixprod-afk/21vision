@@ -357,16 +357,34 @@
   .hbtn{font-size:20px;letter-spacing:.03em}
   .brand{font-size:26px}
   summary{font-size:28px}
-  /* Clients */
-  .clients{padding:56px 0 0;text-align:center}
-  .clients-t{font:500 11px/1 Inter,system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);margin:0 0 26px}
-  .clients-l{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:14px 44px}
-  .clients-l li{font-family:var(--gta);font-size:clamp(24px,2.6vw,34px);color:rgba(246,241,255,.55);transition:color .3s}
-  .clients-l li:hover{color:var(--dusk)}
-  .clients-l li{display:flex;align-items:center;gap:12px}
-  .clients-l i{flex:none;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--dusk),var(--violet)) center/cover;border:2px solid rgba(246,241,255,.25);display:grid;place-items:center;font:600 14px/1 Inter,system-ui,sans-serif;font-style:normal;color:#fff}
-  .clients-l i:not([style])::before{content:attr(data-i)}
-  @media (max-width:560px){.clients{padding-top:40px}.clients-l{gap:10px 26px}}
+  /* Preuve dans le hero : pile d'avatars qui s'ouvre au survol */
+  .trust{display:inline-flex;align-items:center;gap:14px;margin-top:26px;color:var(--soft);font-size:14px}
+  .stack{display:flex;padding-left:12px}
+  .stack span{position:relative;width:36px;height:36px;margin-left:-12px;border-radius:50%;border:2px solid #120f2a;background:#1a1640 center/cover;transition:margin .45s cubic-bezier(.2,.8,.2,1),transform .3s}
+  .stack span::after{content:attr(data-n);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translate(-50%,4px);white-space:nowrap;font:500 11px/1 Inter,system-ui,sans-serif;padding:6px 9px;border-radius:8px;background:#f6f1ff;color:#120f2a;opacity:0;pointer-events:none;transition:.2s}
+  .trust:hover .stack span{margin-left:4px}
+  .stack span:hover{transform:translateY(-4px) scale(1.12);z-index:2}
+  .stack span:hover::after{opacity:1;transform:translate(-50%,0)}
+  .trust-t b{display:block;font-family:var(--gta);font-weight:900;font-size:22px;color:var(--text);letter-spacing:.02em;line-height:1}
+  /* Bandes croisées */
+  .tapes{position:relative;height:250px;margin-top:40px;overflow:hidden}
+  .tape{position:absolute;left:-6%;width:112%;top:50%;overflow:hidden}
+  .t1{transform:translateY(-50%) rotate(-3.2deg);background:linear-gradient(90deg,var(--dusk),var(--violet));padding:13px 0;z-index:1;box-shadow:0 10px 40px rgba(255,127,166,.25)}
+  .t2{transform:translateY(-50%) rotate(2.6deg);background:rgba(10,9,28,.94);border-block:1px solid rgba(246,241,255,.12);padding:12px 0;z-index:2;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  .tape-track{display:flex;align-items:center;gap:22px;width:max-content;animation:scroll 38s linear infinite}
+  .tape-track.rev{animation-direction:reverse;animation-duration:46s}
+  .t2:hover .tape-track{animation-play-state:paused}
+  .t1 .tape-track span{font-family:var(--gta);font-size:30px;color:#120f2a;white-space:nowrap;display:flex;align-items:center;gap:22px}
+  .t1 .tape-track span::after{content:"★";font-size:16px;opacity:.6}
+  .cp{display:flex;align-items:center;gap:12px;padding:5px 20px 5px 5px;border-radius:999px;border:1px solid rgba(246,241,255,.12);background:rgba(246,241,255,.04);font-family:var(--gta);font-size:24px;color:#f6f1ff;white-space:nowrap;transition:border-color .3s,background .3s,color .3s}
+  .cp img{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#fff;filter:grayscale(.35);transition:filter .3s}
+  .cp:hover{border-color:var(--dusk);background:rgba(255,127,166,.12);color:var(--dusk)}
+  .cp:hover img{filter:none}
+  .cp-label{font:500 11px/1 Inter,system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--dusk);white-space:nowrap;padding:0 6px}
+  .trust-t{white-space:nowrap}
+  @media (max-width:560px){.stack span{width:30px;height:30px;margin-left:-11px}.trust{gap:10px;font-size:12px}.trust-t b{font-size:19px}}
+  @media (max-width:560px){.tapes{height:190px;margin-top:20px}.t1 .tape-track span{font-size:22px}.cp{font-size:19px}.cp img{width:34px;height:34px}}
+  @media (prefers-reduced-motion:reduce){.tape-track{animation:none}}
 </style>
 </head>
 <body>
@@ -399,25 +417,19 @@
       <a class="hbtn primary" href="#projets">Montage vidéo <span>↓</span></a>
       <a class="hbtn" href="#filmmaking">Filmmaking <span>↓</span></a>
     </div>
+    <a class="trust" href="#clients" aria-label="Voir les clients">
+      <span class="stack" id="stack"></span>
+      <span class="trust-t"><b>8 clients</b> créateurs, marques &amp; agences</span>
+    </a>
   </div>
   <div class="hero-meta bottom"><span>Filmé au Laos</span><a href="#projets" class="scroll">Défiler <i></i></a></div>
 </header>
 
 
-  <div class="marquee">
-    <div class="track">
-      <span>Video Sales Letters</span><span>Filmmaking</span><span>Motion Design</span><span>Shorts &amp; Reels</span><span>Sous-titres dynamiques</span><span>Sound Design</span><span>Étalonnage</span>
-      <span>Video Sales Letters</span><span>Filmmaking</span><span>Motion Design</span><span>Shorts &amp; Reels</span><span>Sous-titres dynamiques</span><span>Sound Design</span><span>Étalonnage</span>
-    </div>
-  </div>
-
-  <div class="clients">
-    <div class="wrap">
-      <p class="clients-t">Ils m'ont fait confiance</p>
-      <ul class="clients-l">
-        <li><i style="background-image:url(clients/leo.jpg)"></i>Léo Lombardozzi</li><li><i style="background:#fff url(clients/gtc.png) center/cover"></i>Global Tax Consulting</li><li><i style="background-image:url(clients/mathetbas.jpg)"></i>Mathetbas</li><li><i style="background-image:url(clients/gnooki.jpg)"></i>Gnooki</li><li><i style="background-image:url(clients/fitnesspark.jpg)"></i>Fitness Park Reims</li><li><i style="background-image:url(clients/benjamin.jpg)"></i>Benjamin Croës</li><li><i style="background-image:url(clients/fightculture.jpg)"></i>Fight Culture</li><li><i style="background-image:url(clients/sol.jpg)"></i>Sol Copywriting</li>
-      </ul>
-    </div>
+  <!-- Deux bandes croisées : services (rose) x clients (sombre) -->
+  <div class="tapes" id="clients" aria-label="Ils m'ont fait confiance">
+    <div class="tape t1" aria-hidden="true"><div class="tape-track"></div></div>
+    <div class="tape t2"><div class="tape-track rev"></div></div>
   </div>
 
 <section id="projets">
@@ -634,5 +646,19 @@
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
   document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 </script>
+<script>
+(function(){
+  var C=[["Léo Lombardozzi","leo.jpg"],["Global Tax Consulting","gtc.png"],["Mathetbas","mathetbas.jpg"],["Gnooki","gnooki.jpg"],["Fitness Park Reims","fitnesspark.jpg"],["Benjamin Croës","benjamin.jpg"],["Fight Culture","fightculture.jpg"],["Sol Copywriting","sol.jpg"]];
+  var S=["Video Sales Letters","Filmmaking","Motion Design","Shorts & Reels","Sous-titres dynamiques","Sound Design","Étalonnage"];
+  var st=document.getElementById('stack');
+  C.forEach(function(c,i){var s=document.createElement('span');s.setAttribute('data-n',c[0]);s.style.backgroundImage='url(clients/'+c[1]+')';if(c[1]==='gtc.png')s.style.backgroundColor='#fff';s.style.zIndex=C.length-i;st.appendChild(s);});
+  var t1=document.querySelector('.t1 .tape-track'),t2=document.querySelector('.t2 .tape-track');
+  function fill(el,html){el.innerHTML=html+html+html+html;}
+  fill(t1,S.map(function(x){return '<span>'+x.replace('&','&amp;')+'</span>';}).join(''));
+  fill(t2,'<span class="cp-label">Ils m\'ont fait confiance</span>'+C.map(function(c){return '<span class="cp"><img src="clients/'+c[1]+'" alt="" loading="lazy">'+c[0]+'</span>';}).join(''));
+  [t1,t2].forEach(function(t){t.style.animationName='tapeScroll';});
+})();
+</script>
+<style>@keyframes tapeScroll{to{transform:translateX(-50%)}}</style>
 </body>
 </html>
