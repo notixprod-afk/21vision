@@ -327,6 +327,11 @@
   .hero-media video::-webkit-media-controls-panel,
   .hero-media video::-webkit-media-controls-overlay-play-button,
   .hero-media video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none;opacity:0}
+  /* La vidéo reste invisible tant qu'elle ne joue pas : on voit l'image fixe, jamais un bouton lecture */
+  .hero-media{background:#08071a url(bg-poster.jpg) center/cover no-repeat}
+  .hero-media video{opacity:0;transition:opacity .6s}
+  .hero-media.on video{opacity:1}
+  @media (max-width:700px){.hero-media{background-position:38% center}}
 </style>
 </head>
 <body>
@@ -569,6 +574,8 @@
   // Vidéo de fond : version légère sur mobile, timecode en direct
   const hv=document.getElementById('heroVid');
   if(innerWidth<700){hv.querySelector('source').src='bg-mobile.mp4';hv.load()}
+  const showV=()=>{if(!hv.paused&&hv.currentTime>0)hv.parentNode.classList.add('on')};
+  ['playing','timeupdate'].forEach(ev=>hv.addEventListener(ev,showV));showV();
   hv.muted=true;hv.defaultMuted=true;hv.setAttribute('muted','');
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){hv.removeAttribute('autoplay');hv.pause()}
   else{
