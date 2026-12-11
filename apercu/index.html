@@ -321,6 +321,12 @@
   .hbtn.primary{background:linear-gradient(90deg,var(--dusk),var(--violet));border-color:transparent;color:#fff}
   .hbtn.primary span{background:rgba(255,255,255,.22)}
   @media (max-width:700px){.hero-btns{flex-direction:column}.hbtn{justify-content:space-between}}
+  /* Jamais de bouton lecture natif sur la vidéo de fond */
+  .hero-media video{pointer-events:none}
+  .hero-media video::-webkit-media-controls,
+  .hero-media video::-webkit-media-controls-panel,
+  .hero-media video::-webkit-media-controls-overlay-play-button,
+  .hero-media video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none;opacity:0}
 </style>
 </head>
 <body>
@@ -563,7 +569,15 @@
   // Vidéo de fond : version légère sur mobile, timecode en direct
   const hv=document.getElementById('heroVid');
   if(innerWidth<700){hv.querySelector('source').src='bg-mobile.mp4';hv.load()}
+  hv.muted=true;hv.defaultMuted=true;hv.setAttribute('muted','');
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){hv.removeAttribute('autoplay');hv.pause()}
+  else{
+    /* iPhone en mode économie d'énergie : la lecture auto est bloquée, on relance au premier toucher ou défilement */
+    const kick=()=>{const p=hv.play();if(p&&p.catch)p.catch(()=>{})};
+    kick();hv.addEventListener('loadeddata',kick,{once:true});
+    ['touchstart','pointerdown','scroll','keydown'].forEach(ev=>addEventListener(ev,()=>{if(hv.paused)kick()},{passive:true}));
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden&&hv.paused)kick()});
+  }
   const tcEl=document.getElementById('tc'),pad=n=>String(n).padStart(2,'0');
   (function tick(){const s=hv.currentTime||0;tcEl.textContent=`TC 00:00:${pad(Math.floor(s))}:${pad(Math.floor((s%1)*30))}`;requestAnimationFrame(tick)})();
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
