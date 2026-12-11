@@ -83,6 +83,18 @@
   .proj.noimg .media::after{content:attr(data-label);position:absolute;left:28px;bottom:22px;font-family:Archivo;font-size:clamp(34px,6vw,80px);letter-spacing:-.03em;color:rgba(255,255,255,.14)}
   .p-full{grid-column:span 12}
   .p-full .media{aspect-ratio:21/9}
+  section{scroll-margin-top:60px}
+  .choose{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:48px;text-align:left}
+  .door{position:relative;display:block;aspect-ratio:4/3;border-radius:24px;overflow:hidden;border:1px solid var(--line-2);background:#050505;isolation:isolate}
+  .door img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.6) brightness(.5);transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .5s;z-index:-2}
+  .door::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.85));z-index:-1}
+  .door:hover{border-color:rgba(255,255,255,.4)}
+  .door:hover img{transform:scale(1.05);filter:grayscale(0) brightness(.75)}
+  .door-txt{position:absolute;left:28px;right:28px;bottom:26px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+  .door .eyebrow{display:block;color:var(--soft)}
+  .door h2{font-size:clamp(32px,4.4vw,60px);line-height:1;margin-top:10px}
+  .arrow{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:22px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:.3s}
+  .door:hover .arrow{background:#fff;color:#000;transform:translateY(4px)}
   .p-half6{grid-column:span 6}
   .p-half6 .media{aspect-ratio:16/9}
   .p-vert{grid-column:span 3}
@@ -163,6 +175,8 @@
     .navlinks{display:none}
     .work{grid-template-columns:1fr}
     .p-wide,.p-tall,.p-half,.p-full,.row2,.p-half6{grid-column:auto}
+    .choose{grid-template-columns:1fr}
+    .door{aspect-ratio:16/10}
     #filmmaking .work{grid-template-columns:1fr 1fr}
     #filmmaking .p-full,#filmmaking .p-half6{grid-column:1 / -1}
     #filmmaking .p-vert{grid-column:auto!important}
@@ -218,9 +232,21 @@
     <span class="pill rv"><span class="dot"></span>Disponible pour de nouveaux projets</span>
     <h1 class="rv">Montage VSL &amp; vidéos <em>qui convertissent</em></h1>
     <p class="rv">Monteur vidéo et filmmaker freelance : je transforme vos scripts en VSL et en contenus courts rythmés, clairs et pensés pour retenir l'attention jusqu'au call-to-action.</p>
-    <div class="ctas rv">
-      <a href="#projets" class="btn btn-light">Voir les projets ↓</a>
-      <a href="#contact" class="btn btn-ghost">Me contacter</a>
+    <div class="choose rv">
+      <a class="door" href="#projets">
+        <img src="https://i.ytimg.com/vi/HVE_wFlv62M/maxresdefault.jpg" alt="">
+        <div class="door-txt">
+          <div><span class="eyebrow">VSL · Shorts · Motion</span><h2>Montage vidéo</h2></div>
+          <span class="arrow">↓</span>
+        </div>
+      </a>
+      <a class="door" href="#filmmaking">
+        <img src="https://i.ytimg.com/vi/LAm_H2YTj_0/maxresdefault.jpg" alt="">
+        <div class="door-txt">
+          <div><span class="eyebrow">Clips · Voyage · Mariage</span><h2>Filmmaking</h2></div>
+          <span class="arrow">↓</span>
+        </div>
+      </a>
     </div>
   </div>
   <div class="marquee">
