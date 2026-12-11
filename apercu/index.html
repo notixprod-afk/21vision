@@ -332,6 +332,8 @@
   .hero-media video{opacity:0;transition:opacity .6s}
   .hero-media.on video{opacity:1}
   @media (max-width:700px){.hero-media{background-position:38% center}}
+  .hero-media.anim{background-image:url(bg-anim.webp);background-position:center}
+  .hero-media.on.anim{background-image:none}
 </style>
 </head>
 <body>
@@ -582,11 +584,14 @@
     /* iPhone en mode économie d'énergie : la lecture auto est bloquée, on relance au premier toucher ou défilement */
     const kick=()=>{const p=hv.play();if(p&&p.catch)p.catch(()=>{})};
     kick();hv.addEventListener('loadeddata',kick,{once:true});
+    /* Vidéo bloquée (iPhone en économie d'énergie) : image animée à la place, qui bouge quand même */
+    const anim=()=>{if(hv.paused&&!hv.parentNode.classList.contains('on')){hv.parentNode.classList.add('anim');window.__animT0=performance.now()}};
+    setTimeout(anim,1200);
     ['touchstart','pointerdown','scroll','keydown'].forEach(ev=>addEventListener(ev,()=>{if(hv.paused)kick()},{passive:true}));
     document.addEventListener('visibilitychange',()=>{if(!document.hidden&&hv.paused)kick()});
   }
   const tcEl=document.getElementById('tc'),pad=n=>String(n).padStart(2,'0');
-  (function tick(){const s=hv.currentTime||0;tcEl.textContent=`TC 00:00:${pad(Math.floor(s))}:${pad(Math.floor((s%1)*30))}`;requestAnimationFrame(tick)})();
+  (function tick(){const s=hv.parentNode.classList.contains('anim')?((performance.now()-window.__animT0)/1000)%10:(hv.currentTime||0);tcEl.textContent=`TC 00:00:${pad(Math.floor(s))}:${pad(Math.floor((s%1)*30))}`;requestAnimationFrame(tick)})();
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
   document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 </script>
