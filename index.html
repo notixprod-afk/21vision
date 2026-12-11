@@ -6,7 +6,7 @@
 <title>Lucas — Montage vidéo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#000;
@@ -207,6 +207,143 @@
     *,*::before,*::after{animation:none!important;transition:none!important}
     .rv{opacity:1;transform:none}
   }
+
+  /* =====================================================
+     DA « Crépuscule » — palette tirée du plan du Laos :
+     nuit indigo, ciel violet, horizon rose, lampes ambrées
+     ===================================================== */
+  :root{
+    --bg:#08071a;
+    --card:#100e26;
+    --line:rgba(205,190,255,.08);
+    --line-2:rgba(205,190,255,.16);
+    --text:#f6f1ff;
+    --soft:rgba(232,224,255,.74);
+    --mute:#9a91bd;
+    --dusk:#ff7fa6;
+    --violet:#8f73ff;
+    --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  }
+  body{background:var(--bg);color:var(--text)}
+  .bg{background:radial-gradient(80% 50% at 85% 0%,rgba(143,115,255,.14),transparent 70%),radial-gradient(70% 45% at 10% 100%,rgba(255,127,166,.09),transparent 70%),var(--bg)}
+  .bg .grid,.bg .beam{display:none}
+  .bg .grain{opacity:.05}
+  h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
+
+  nav{background:transparent;border-bottom:1px solid transparent;backdrop-filter:none;-webkit-backdrop-filter:none;transition:background .4s,border-color .4s}
+  nav.solid{background:rgba(8,7,26,.72);border-bottom-color:var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .btn-light{background:var(--text);color:#120f2a}
+  .btn-light:hover{background:var(--dusk);color:#120f2a}
+  .btn-ghost:hover{border-color:rgba(255,127,166,.5)}
+  .dot{background:var(--dusk);box-shadow:0 0 12px var(--dusk)}
+  .eyebrow{color:var(--dusk)}
+
+  /* Hero vidéo plein écran */
+  .hero{position:relative;min-height:100svh;margin-top:-84px;padding:0;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;isolation:isolate}
+  .hero-media{position:absolute;inset:0;z-index:-1;background:#08071a url(bg-poster.jpg) center/cover}
+  .hero-media video{width:100%;height:100%;object-fit:cover;display:block}
+  .hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,7,26,.6) 0%,rgba(8,7,26,0) 24%,rgba(8,7,26,0) 42%,rgba(8,7,26,.7) 78%,var(--bg) 100%)}
+  .hero-inner{width:100%;padding-bottom:130px}
+  .hero h1{font-size:clamp(60px,11vw,172px);line-height:.88;margin:24px 0 26px;max-width:none}
+  .hero h1 em{font-style:italic;background:linear-gradient(100deg,var(--dusk) 10%,var(--violet) 90%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+  .hero h1 .amp{font-style:italic;color:var(--soft)}
+  .hero p{margin:0;max-width:500px;font-size:18px}
+  .pill{background:rgba(8,7,26,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .hero-meta{position:absolute;left:0;right:0;max-width:1200px;margin:0 auto;padding:0 32px;display:flex;justify-content:space-between;align-items:center;font:500 11px/1 Inter,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+  .hero-meta.top{top:112px}
+  .hero-meta.bottom{bottom:40px}
+  .rec{display:inline-flex;align-items:center;gap:8px}
+  .rec i{width:8px;height:8px;border-radius:50%;background:#ff4d6d;box-shadow:0 0 10px #ff4d6d;animation:blink 1.2s steps(2) infinite}
+  @keyframes blink{50%{opacity:.15}}
+  #tc{font-variant-numeric:tabular-nums}
+  .scroll{display:inline-flex;align-items:center;gap:12px}
+  .scroll i{display:block;width:48px;height:1px;background:linear-gradient(90deg,var(--dusk),transparent)}
+
+  /* Choix Montage / Filmmaking */
+  .choose-wrap{position:relative;z-index:2;margin-top:24px}
+  .choose{margin-top:0}
+  .door{border-color:var(--line-2);background:#0b0a1f}
+  .door img{filter:saturate(.75) brightness(.5)}
+  .door::after{background:linear-gradient(180deg,rgba(8,7,26,0) 30%,rgba(8,7,26,.92))}
+  .door:hover{border-color:rgba(255,127,166,.55)}
+  .door:hover img{filter:saturate(1) brightness(.8)}
+  .door h2{font-size:clamp(42px,5vw,76px)}
+  .door:hover .arrow{background:var(--dusk);color:#120f2a;border-color:var(--dusk)}
+
+  .marquee{margin-top:90px}
+  .marquee .track{font-family:var(--serif);font-style:italic;font-size:34px;color:var(--soft)}
+  .marquee .track span::after{color:var(--dusk)}
+
+  /* Sections & cartes */
+  .sec-head h2{font-size:clamp(48px,6vw,88px);line-height:.95}
+  .proj{background:var(--card)}
+  .proj .media{background:#0b0a1f}
+  .proj img{filter:saturate(.8) brightness(.85)}
+  .proj:hover{border-color:rgba(255,127,166,.5)}
+  .proj:hover .play i{background:var(--dusk);border-color:var(--dusk)}
+  .proj:hover .play svg{fill:#120f2a}
+  .proj .tag,.proj .dur{background:rgba(8,7,26,.6)}
+  .stat b{font-family:var(--serif);font-size:56px}
+  .svc{background:linear-gradient(180deg,rgba(143,115,255,.07),rgba(143,115,255,0))}
+  .svc::before{background:radial-gradient(circle,rgba(255,127,166,.16),transparent 70%)}
+  .svc h3{font-family:var(--serif);text-transform:none;font-size:36px;letter-spacing:0}
+  .step h3{font-family:var(--serif);font-size:32px}
+  summary{font-family:var(--serif);font-size:26px}
+  summary::after{color:var(--dusk)}
+  .contact{background:radial-gradient(70% 90% at 50% 0%,rgba(255,127,166,.16),transparent 70%),radial-gradient(60% 80% at 50% 120%,rgba(143,115,255,.2),transparent 70%)}
+  .lb{background:rgba(8,7,26,.92)}
+
+  @media (max-width:900px){
+    .hero-meta.bottom span:first-child{display:none}
+  }
+  @media (max-width:560px){
+    /* Téléphone : la vidéo horizontale passe en bandeau 4:3 en haut pour garder les deux silhouettes */
+    .hero{margin-top:-70px;min-height:0;padding-top:70px;justify-content:flex-start}
+    .hero-media{position:relative;inset:auto;aspect-ratio:4/3;z-index:0}
+    .hero-media video{object-position:38% center}
+    .hero-media::after{background:linear-gradient(180deg,rgba(8,7,26,.5) 0%,rgba(8,7,26,0) 30%,rgba(8,7,26,0) 60%,var(--bg) 100%)}
+    .hero h1{margin-top:18px}
+    .hero-meta{padding:0 16px}
+    .hero-meta.top{top:84px}
+    .hero-meta.bottom{display:none}
+    .hero-inner{padding-top:8px;padding-bottom:40px}
+    .hero p{font-size:16px}
+    .choose-wrap{margin-top:16px}
+    .marquee{margin-top:60px}
+  }
+  /* Boutons d'accueil Montage / Filmmaking */
+  .hero-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .hbtn{display:inline-flex;align-items:center;gap:12px;padding:15px 24px;border-radius:999px;font-size:15px;font-weight:500;color:var(--text);border:1px solid rgba(246,241,255,.28);background:rgba(16,14,38,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .3s,border-color .3s,color .3s,transform .3s}
+  .hbtn span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(246,241,255,.14);font-size:13px;transition:transform .3s}
+  .hbtn:hover{border-color:var(--dusk);transform:translateY(-2px)}
+  .hbtn:hover span{transform:translateY(2px)}
+  .hbtn.primary{background:linear-gradient(90deg,var(--dusk),var(--violet));border-color:transparent;color:#fff}
+  .hbtn.primary span{background:rgba(255,255,255,.22)}
+  @media (max-width:700px){.hero-btns{flex-direction:column}.hbtn{justify-content:space-between}}
+  /* Jamais de bouton lecture natif sur la vidéo de fond */
+  .hero-media video{pointer-events:none}
+  .hero-media video::-webkit-media-controls,
+  .hero-media video::-webkit-media-controls-panel,
+  .hero-media video::-webkit-media-controls-overlay-play-button,
+  .hero-media video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none;opacity:0}
+  /* La vidéo reste invisible tant qu'elle ne joue pas : on voit l'image fixe, jamais un bouton lecture */
+  .hero-media{background:#08071a url(bg-poster.jpg) center/cover no-repeat}
+  .hero-media video{opacity:0;transition:opacity .6s}
+  .hero-media.on video{opacity:1}
+  @media (max-width:700px){.hero-media{background-position:38% center}}
+  .hero-media.anim{background-image:url(bg-anim.webp);background-position:center}
+  .hero-media.on.anim{background-image:none}
+  /* Sous-sections Montage : VSL / Shorts / Divers */
+  .sub-head{grid-column:1/-1;display:flex;align-items:baseline;gap:16px;padding-top:28px;margin-top:20px;border-top:1px solid var(--line-2)}
+  .work > .sub-head:first-child{margin-top:0;padding-top:0;border-top:0}
+  .sub-n{font-size:13px;letter-spacing:.14em;color:var(--dusk)}
+  .sub-head h3{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.4vw,44px);line-height:1}
+  .sub-head p{margin-left:auto;color:var(--mute);font-size:14px}
+  .p-third{grid-column:span 4}
+  .p-third .media{aspect-ratio:16/9}
+  .p-short{grid-column:span 4}
+  .p-short .media{aspect-ratio:9/16}
+  @media (max-width:900px){.p-third,.p-short{grid-column:auto}.p-short .media{max-height:80vh}.sub-head p{display:none}}
 </style>
 </head>
 <body>
@@ -228,84 +365,82 @@
 </nav>
 
 <header class="hero">
-  <div class="wrap">
-    <span class="pill rv"><span class="dot"></span>Disponible pour de nouveaux projets</span>
-    <h1 class="rv">Montage VSL &amp; vidéos <em>qui convertissent</em></h1>
-    <p class="rv">Monteur vidéo et filmmaker freelance : je transforme vos scripts en VSL et en contenus courts rythmés, clairs et pensés pour retenir l'attention jusqu'au call-to-action.</p>
-    <div class="choose rv">
-      <a class="door" href="#projets">
-        <img src="https://i.ytimg.com/vi/HVE_wFlv62M/maxresdefault.jpg" alt="">
-        <div class="door-txt">
-          <div><span class="eyebrow">VSL · Shorts · Motion</span><h2>Montage vidéo</h2></div>
-          <span class="arrow">↓</span>
-        </div>
-      </a>
-      <a class="door" href="#filmmaking">
-        <img src="https://i.ytimg.com/vi/LAm_H2YTj_0/maxresdefault.jpg" alt="">
-        <div class="door-txt">
-          <div><span class="eyebrow">Clips · Voyage · Mariage</span><h2>Filmmaking</h2></div>
-          <span class="arrow">↓</span>
-        </div>
-      </a>
+  <div class="hero-media">
+    <video id="heroVid" autoplay muted loop playsinline preload="auto" poster="bg-poster.jpg"><source src="bg.mp4" type="video/mp4"></video>
+  </div>
+  <div class="hero-meta top"><span class="rec"><i></i>Rec</span><span id="tc">TC 00:00:00:00</span></div>
+  <div class="wrap hero-inner">
+    <h1>Montage <span class="amp">&amp;</span><br><em>filmmaking</em></h1>
+    <p>Monteur vidéo et filmmaker freelance. VSL, contenus courts, clips et films : des images pensées pour retenir l'attention.</p>
+    <div class="hero-btns" id="choisir">
+      <a class="hbtn primary" href="#projets">Montage vidéo <span>↓</span></a>
+      <a class="hbtn" href="#filmmaking">Filmmaking <span>↓</span></a>
     </div>
   </div>
+  <div class="hero-meta bottom"><span>Filmé au Laos</span><a href="#projets" class="scroll">Défiler <i></i></a></div>
+</header>
+
+
   <div class="marquee">
     <div class="track">
       <span>Video Sales Letters</span><span>Filmmaking</span><span>Motion Design</span><span>Shorts &amp; Reels</span><span>Sous-titres dynamiques</span><span>Sound Design</span><span>Étalonnage</span>
       <span>Video Sales Letters</span><span>Filmmaking</span><span>Motion Design</span><span>Shorts &amp; Reels</span><span>Sous-titres dynamiques</span><span>Sound Design</span><span>Étalonnage</span>
     </div>
   </div>
-</header>
 
 <section id="projets">
   <div class="wrap">
     <div class="sec-head rv">
       <div><div class="eyebrow">Portfolio</div><h2>Montage vidéo</h2></div>
-      <p>Une sélection de VSL et de contenus verticaux. Cliquez sur un projet pour le regarder.</p>
+      <p>VSL, shorts et formats YouTube. Cliquez sur un projet pour le regarder.</p>
     </div>
 
     <div class="work">
-      <article class="proj p-wide rv" data-yt="HVE_wFlv62M">
+      <div class="sub-head rv"><span class="sub-n">01</span><h3>VSL</h3><p>Video Sales Letters</p></div>
+      <article class="proj p-third rv" data-yt="HVE_wFlv62M">
         <div class="media"><img src="https://i.ytimg.com/vi/HVE_wFlv62M/maxresdefault.jpg" alt="UK Tax Refund" loading="lazy">
           <span class="tag">VSL · 16:9</span><span class="dur">1:08</span>
           <div class="play"><i><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></i></div></div>
         <div class="info"><h3>UK Tax Refund</h3><span>Video Sales Letter</span></div>
       </article>
-
-      <article class="proj p-tall rv" data-yt="rjuCrbnOJ1I" data-vertical>
+      <article class="proj p-third rv" data-yt="lR19tuVOvIA">
+        <div class="media"><img src="https://i.ytimg.com/vi/lR19tuVOvIA/sddefault.jpg" alt="LPC" loading="lazy">
+          <span class="tag">VSL · 16:9</span><span class="dur">1:09</span>
+          <div class="play"><i><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></i></div></div>
+        <div class="info"><h3>LPC</h3><span>Video Sales Letter</span></div>
+      </article>
+      <article class="proj p-third rv" data-yt="Ux3BblpGry0">
+        <div class="media"><img src="https://i.ytimg.com/vi/Ux3BblpGry0/sddefault.jpg" alt="WDF" loading="lazy">
+          <span class="tag">VSL · 16:9</span><span class="dur">1:14</span>
+          <div class="play"><i><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></i></div></div>
+        <div class="info"><h3>WDF</h3><span>Video Sales Letter</span></div>
+      </article>
+      <div class="sub-head rv"><span class="sub-n">02</span><h3>Shorts</h3><p>Contenus verticaux 9:16</p></div>
+      <article class="proj p-short rv" data-yt="rjuCrbnOJ1I" data-vertical>
         <div class="media"><img src="https://i.ytimg.com/vi/rjuCrbnOJ1I/oar2.jpg" alt="Cagoule" loading="lazy">
           <span class="tag">Short · 9:16</span><span class="dur">1:21</span>
           <div class="play"><i><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></i></div></div>
         <div class="info"><h3>Cagoule</h3><span>Contenu vertical</span></div>
       </article>
-
-      <div class="row2">
-        <article class="proj rv" data-yt="lR19tuVOvIA">
-          <div class="media" style="aspect-ratio:16/9"><img src="https://i.ytimg.com/vi/lR19tuVOvIA/sddefault.jpg" alt="LPC" loading="lazy">
-            <span class="tag">VSL · 16:9</span><span class="dur">1:09</span>
-            <div class="play"><i><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></i></div></div>
-          <div class="info"><h3>LPC</h3><span>Video Sales Letter</span></div>
-        </article>
-        <article class="proj rv" data-yt="Ux3BblpGry0">
-          <div class="media" style="aspect-ratio:16/9"><img src="https://i.ytimg.com/vi/Ux3BblpGry0/sddefault.jpg" alt="WDF" loading="lazy">
-            <span class="tag">VSL · 16:9</span><span class="dur">1:14</span>
-            <div class="play"><i><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></i></div></div>
-          <div class="info"><h3>WDF</h3><span>Video Sales Letter</span></div>
-        </article>
-      </div>
-
-      <article class="proj p-full rv" data-yt="A7KRrlgJg6M">
-        <div class="media" data-label="Poker"><img src="https://i.ytimg.com/vi/A7KRrlgJg6M/maxresdefault.jpg" alt="Poker — Gaby" loading="lazy">
+      <div class="sub-head rv"><span class="sub-n">03</span><h3>Divers</h3><p>YouTube, podcast et autres formats</p></div>
+      <article class="proj p-half6 rv" data-yt="A7KRrlgJg6M">
+        <div class="media"><img src="https://i.ytimg.com/vi/A7KRrlgJg6M/maxresdefault.jpg" alt="Poker — Gaby" loading="lazy">
           <span class="tag">YouTube · 16:9</span>
           <div class="play"><i><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></i></div></div>
         <div class="info"><h3>Poker — Gaby</h3><span>Vidéo YouTube</span></div>
+      </article>
+      <article class="proj p-half6 rv" data-yt="Sea1mespfu8">
+        <div class="media"><img src="https://i.ytimg.com/vi/Sea1mespfu8/maxresdefault.jpg" alt="Intro Tibi Jones" loading="lazy">
+          <span class="tag">Podcast · 16:9</span>
+          <div class="play"><i><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></i></div></div>
+        <div class="info"><h3>Tibi Jones</h3><span>Intro de podcast</span></div>
       </article>
     </div>
 
     <div class="stats rv">
       <div class="stat"><b>7+</b><span>VSL livrées</span></div>
       <div class="stat"><b>1080p</b><span>Export HD, 16:9 &amp; 9:16</span></div>
-      <div class="stat"><b>48h</b><span>Premier rendu</span></div>
+      <div class="stat"><b>2</b><span>Retours inclus</span></div>
       <div class="stat"><b>100%</b><span>Sur mesure</span></div>
     </div>
   </div>
@@ -321,9 +456,9 @@
     <div class="work">
       <article class="proj p-full rv" data-yt="LAm_H2YTj_0">
         <div class="media"><img src="https://i.ytimg.com/vi/LAm_H2YTj_0/maxresdefault.jpg" alt="Lenny x Owen" loading="lazy">
-          <span class="tag">Clip · 16:9</span>
+          <span class="tag">Edit sport · 16:9</span>
           <div class="play"><i><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></i></div></div>
-        <div class="info"><h3>Lenny x Owen</h3><span>Clip musical</span></div>
+        <div class="info"><h3>Lenny x Owen</h3><span>Edit sport</span></div>
       </article>
 
       <article class="proj p-half6 rv" data-yt="Ns2_8q6dr9E">
@@ -390,7 +525,7 @@
     <div class="rv">
       <details open><summary>Quels types de vidéos montes-tu ?</summary><p>Principalement des VSL (video sales letters) et des contenus courts verticaux pour les réseaux, mais aussi des vidéos publicitaires et corporate.</p></details>
       <details><summary>Le motion design et les sous-titres sont inclus ?</summary><p>Oui : textes animés, sous-titres dynamiques et habillage graphique font partie du montage.</p></details>
-      <details><summary>Combien de temps prend un projet ?</summary><p>Comptez environ 48 h pour un premier rendu sur une VSL standard, selon la longueur et la complexité.</p></details>
+      <details><summary>Combien de temps prend un projet ?</summary><p>Ça dépend de la longueur et de la complexité du projet. On fixe ensemble un délai avant de commencer.</p></details>
       <details><summary>Combien de retours sont prévus ?</summary><p>2 retours sont inclus pour ajuster la vidéo jusqu'à ce qu'elle corresponde à ce que vous attendez.</p></details>
       <details><summary>Comment on démarre ?</summary><p>Envoyez-moi votre script ou votre idée, on fait un appel rapide et je vous propose un devis.</p></details>
     </div>
@@ -441,6 +576,29 @@
   lb.addEventListener('click',e=>{if(e.target===lb)close()});
   addEventListener('keydown',e=>{if(e.key==='Escape')close()});
   // Apparition au scroll
+  // Barre de navigation transparente sur la vidéo, pleine au scroll
+  const navEl=document.querySelector('nav');
+  const navSolid=()=>navEl.classList.toggle('solid',scrollY>40);
+  addEventListener('scroll',navSolid,{passive:true});navSolid();
+  // Vidéo de fond : version légère sur mobile, timecode en direct
+  const hv=document.getElementById('heroVid');
+  if(innerWidth<700){hv.querySelector('source').src='bg-mobile.mp4';hv.load()}
+  const showV=()=>{if(!hv.paused&&hv.currentTime>0)hv.parentNode.classList.add('on')};
+  ['playing','timeupdate'].forEach(ev=>hv.addEventListener(ev,showV));showV();
+  hv.muted=true;hv.defaultMuted=true;hv.setAttribute('muted','');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){hv.removeAttribute('autoplay');hv.pause()}
+  else{
+    /* iPhone en mode économie d'énergie : la lecture auto est bloquée, on relance au premier toucher ou défilement */
+    const kick=()=>{const p=hv.play();if(p&&p.catch)p.catch(()=>{})};
+    kick();hv.addEventListener('loadeddata',kick,{once:true});
+    /* Vidéo bloquée (iPhone en économie d'énergie) : image animée à la place, qui bouge quand même */
+    const anim=()=>{if(hv.paused&&!hv.parentNode.classList.contains('on')){hv.parentNode.classList.add('anim');window.__animT0=performance.now()}};
+    setTimeout(anim,1200);
+    ['touchstart','pointerdown','scroll','keydown'].forEach(ev=>addEventListener(ev,()=>{if(hv.paused)kick()},{passive:true}));
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden&&hv.paused)kick()});
+  }
+  const tcEl=document.getElementById('tc'),pad=n=>String(n).padStart(2,'0');
+  (function tick(){const s=hv.parentNode.classList.contains('anim')?((performance.now()-window.__animT0)/1000)%10:(hv.currentTime||0);tcEl.textContent=`TC 00:00:${pad(Math.floor(s))}:${pad(Math.floor((s%1)*30))}`;requestAnimationFrame(tick)})();
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
   document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 </script>
