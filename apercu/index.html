@@ -334,6 +334,17 @@
   @media (max-width:700px){.hero-media{background-position:38% center}}
   .hero-media.anim{background-image:url(bg-anim.webp);background-position:center}
   .hero-media.on.anim{background-image:none}
+  /* Sous-sections Montage : VSL / Shorts / Divers */
+  .sub-head{grid-column:1/-1;display:flex;align-items:baseline;gap:16px;padding-top:28px;margin-top:20px;border-top:1px solid var(--line-2)}
+  .work > .sub-head:first-child{margin-top:0;padding-top:0;border-top:0}
+  .sub-n{font-size:13px;letter-spacing:.14em;color:var(--dusk)}
+  .sub-head h3{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.4vw,44px);line-height:1}
+  .sub-head p{margin-left:auto;color:var(--mute);font-size:14px}
+  .p-third{grid-column:span 4}
+  .p-third .media{aspect-ratio:16/9}
+  .p-short{grid-column:span 4}
+  .p-short .media{aspect-ratio:9/16}
+  @media (max-width:900px){.p-third,.p-short{grid-column:auto}.p-short .media{max-height:80vh}.sub-head p{display:none}}
 </style>
 </head>
 <body>
@@ -360,7 +371,6 @@
   </div>
   <div class="hero-meta top"><span class="rec"><i></i>Rec</span><span id="tc">TC 00:00:00:00</span></div>
   <div class="wrap hero-inner">
-    <span class="pill"><span class="dot"></span>Disponible pour de nouveaux projets</span>
     <h1>Montage <span class="amp">&amp;</span><br><em>filmmaking</em></h1>
     <p>Monteur vidéo et filmmaker freelance. VSL, contenus courts, clips et films : des images pensées pour retenir l'attention.</p>
     <div class="hero-btns" id="choisir">
@@ -383,47 +393,45 @@
   <div class="wrap">
     <div class="sec-head rv">
       <div><div class="eyebrow">Portfolio</div><h2>Montage vidéo</h2></div>
-      <p>Une sélection de VSL et de contenus verticaux. Cliquez sur un projet pour le regarder.</p>
+      <p>VSL, shorts et formats YouTube. Cliquez sur un projet pour le regarder.</p>
     </div>
 
     <div class="work">
-      <article class="proj p-wide rv" data-yt="HVE_wFlv62M">
+      <div class="sub-head rv"><span class="sub-n">01</span><h3>VSL</h3><p>Video Sales Letters</p></div>
+      <article class="proj p-third rv" data-yt="HVE_wFlv62M">
         <div class="media"><img src="https://i.ytimg.com/vi/HVE_wFlv62M/maxresdefault.jpg" alt="UK Tax Refund" loading="lazy">
           <span class="tag">VSL · 16:9</span><span class="dur">1:08</span>
           <div class="play"><i><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></i></div></div>
         <div class="info"><h3>UK Tax Refund</h3><span>Video Sales Letter</span></div>
       </article>
-
-      <article class="proj p-tall rv" data-yt="rjuCrbnOJ1I" data-vertical>
+      <article class="proj p-third rv" data-yt="lR19tuVOvIA">
+        <div class="media"><img src="https://i.ytimg.com/vi/lR19tuVOvIA/sddefault.jpg" alt="LPC" loading="lazy">
+          <span class="tag">VSL · 16:9</span><span class="dur">1:09</span>
+          <div class="play"><i><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></i></div></div>
+        <div class="info"><h3>LPC</h3><span>Video Sales Letter</span></div>
+      </article>
+      <article class="proj p-third rv" data-yt="Ux3BblpGry0">
+        <div class="media"><img src="https://i.ytimg.com/vi/Ux3BblpGry0/sddefault.jpg" alt="WDF" loading="lazy">
+          <span class="tag">VSL · 16:9</span><span class="dur">1:14</span>
+          <div class="play"><i><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></i></div></div>
+        <div class="info"><h3>WDF</h3><span>Video Sales Letter</span></div>
+      </article>
+      <div class="sub-head rv"><span class="sub-n">02</span><h3>Shorts</h3><p>Contenus verticaux 9:16</p></div>
+      <article class="proj p-short rv" data-yt="rjuCrbnOJ1I" data-vertical>
         <div class="media"><img src="https://i.ytimg.com/vi/rjuCrbnOJ1I/oar2.jpg" alt="Cagoule" loading="lazy">
           <span class="tag">Short · 9:16</span><span class="dur">1:21</span>
           <div class="play"><i><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></i></div></div>
         <div class="info"><h3>Cagoule</h3><span>Contenu vertical</span></div>
       </article>
-
-      <div class="row2">
-        <article class="proj rv" data-yt="lR19tuVOvIA">
-          <div class="media" style="aspect-ratio:16/9"><img src="https://i.ytimg.com/vi/lR19tuVOvIA/sddefault.jpg" alt="LPC" loading="lazy">
-            <span class="tag">VSL · 16:9</span><span class="dur">1:09</span>
-            <div class="play"><i><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></i></div></div>
-          <div class="info"><h3>LPC</h3><span>Video Sales Letter</span></div>
-        </article>
-        <article class="proj rv" data-yt="Ux3BblpGry0">
-          <div class="media" style="aspect-ratio:16/9"><img src="https://i.ytimg.com/vi/Ux3BblpGry0/sddefault.jpg" alt="WDF" loading="lazy">
-            <span class="tag">VSL · 16:9</span><span class="dur">1:14</span>
-            <div class="play"><i><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></i></div></div>
-          <div class="info"><h3>WDF</h3><span>Video Sales Letter</span></div>
-        </article>
-      </div>
-
+      <div class="sub-head rv"><span class="sub-n">03</span><h3>Divers</h3><p>YouTube, podcast et autres formats</p></div>
       <article class="proj p-half6 rv" data-yt="A7KRrlgJg6M">
-        <div class="media" data-label="Poker"><img src="https://i.ytimg.com/vi/A7KRrlgJg6M/maxresdefault.jpg" alt="Poker — Gaby" loading="lazy">
+        <div class="media"><img src="https://i.ytimg.com/vi/A7KRrlgJg6M/maxresdefault.jpg" alt="Poker — Gaby" loading="lazy">
           <span class="tag">YouTube · 16:9</span>
           <div class="play"><i><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></i></div></div>
         <div class="info"><h3>Poker — Gaby</h3><span>Vidéo YouTube</span></div>
       </article>
       <article class="proj p-half6 rv" data-yt="Sea1mespfu8">
-        <div class="media" data-label="Tibi Jones"><img src="https://i.ytimg.com/vi/Sea1mespfu8/maxresdefault.jpg" alt="Intro Tibi Jones" loading="lazy">
+        <div class="media"><img src="https://i.ytimg.com/vi/Sea1mespfu8/maxresdefault.jpg" alt="Intro Tibi Jones" loading="lazy">
           <span class="tag">Podcast · 16:9</span>
           <div class="play"><i><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></i></div></div>
         <div class="info"><h3>Tibi Jones</h3><span>Intro de podcast</span></div>
@@ -449,9 +457,9 @@
     <div class="work">
       <article class="proj p-full rv" data-yt="LAm_H2YTj_0">
         <div class="media"><img src="https://i.ytimg.com/vi/LAm_H2YTj_0/maxresdefault.jpg" alt="Lenny x Owen" loading="lazy">
-          <span class="tag">Clip · 16:9</span>
+          <span class="tag">Edit sport · 16:9</span>
           <div class="play"><i><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></i></div></div>
-        <div class="info"><h3>Lenny x Owen</h3><span>Clip musical</span></div>
+        <div class="info"><h3>Lenny x Owen</h3><span>Edit sport</span></div>
       </article>
 
       <article class="proj p-half6 rv" data-yt="Ns2_8q6dr9E">
